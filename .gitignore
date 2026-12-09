@@ -36,6 +36,7 @@ Thumbs.db
 AGENTS.md
 docs/*
 !docs/lessons/
+docs/lessons/bundle/
 
 # Playwright MCP snapshots and logs
 .playwright-mcp/
