@@ -21,17 +21,18 @@ Stack: Java 25 toolchain, Gradle 9.7.1 wrapper, Spring Boot 4.1.1 (Jackson 3, pa
 
 ## Commands
 
-Local environment (order matters: `rfr-api` fetches the issuer's JWKS from `rfr-auth`):
+Local environment (`rfr-api` has no JWT decoder of its own, so Spring Boot fetches the JWKS from `rfr-auth` on the first request rather than at startup):
 
 ```bash
 docker compose up -d --wait         # MySQL 8.4 in Docker on 3306, root/secret; waits for the healthcheck
-./gradlew :rfr-auth:bootRun         # 9001
+./gradlew runAll                    # rfr-auth (9001) and rfr-api (8081) together; needs org.gradle.parallel=true from gradle.properties
+./gradlew :rfr-auth:bootRun         # or one backend at a time: 9001
 ./gradlew :rfr-api:bootRun          # 8081
 cd rfr-gql-client && npm i && npm run dev   # 3001
 bash ports.sh                       # kill -9 whatever listens on 9001, 8081, 3001
 ```
 
-Build all Gradle modules: `./gradlew build`. Module-specific commands are in the module docs.
+Build all Gradle modules: `./gradlew build`. Run all E2E tests against the running stack: `./gradlew e2e` (always reruns, no `--rerun-tasks` needed). Module-specific commands are in the module docs.
 
 ## Architecture
 

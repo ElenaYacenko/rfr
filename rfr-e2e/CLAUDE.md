@@ -7,7 +7,8 @@ E2E-тесты Rangiffler на JUnit 6, Playwright Java и Allure 3. Общие 
 Тестам нужен весь запущенный стек (см. корневой `CLAUDE.md`).
 
 ```bash
-./gradlew :rfr-e2e:test                                                       # все тесты
+./gradlew e2e                                                                 # все тесты, всегда перезапуск
+./gradlew :rfr-e2e:test                                                       # все тесты; Gradle пропустит их, если код не менялся
 ./gradlew :rfr-e2e:test --tests 'io.student.rangiffler.test.auth.LoginTest'   # один класс
 ./gradlew :rfr-e2e:test --tests '*LoginTest.letsExistingUserSignIn'           # один метод
 ./gradlew :rfr-e2e:allureReport                                               # или allureServe
