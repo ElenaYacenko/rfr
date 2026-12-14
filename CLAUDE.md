@@ -1,51 +1,51 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Этот файл содержит указания для Claude Code (claude.ai/code) при работе с кодом в этом репозитории.
 
-## Project rules
+## Правила проекта
 
-- Do not write comments or Javadoc in code, including class-level docblocks. This overrides any global rule that asks for them.
+- Не пишите в коде комментарии и Javadoc, в том числе docblock-и классов. Это правило отменяет любое глобальное правило, которое их требует.
 
-## What this repository is
+## Что это за репозиторий
 
-Rangiffler: a travel-photo app used as the system under test in the QA.GURU Java Advanced (Playwright) course. The services are given; the lessons build the E2E test suite in `rfr-e2e`. Module documentation is in Russian: before changing a module, read the files linked in its Docs column. This file holds only what spans several modules.
+Rangiffler — приложение для фотографий из путешествий, тестируемая система курса QA.GURU Java Advanced (Playwright). Сервисы даны готовыми; на занятиях строится набор E2E-тестов в `rfr-e2e`. Перед изменением модуля прочитайте файлы из его колонки «Документация». Этот файл содержит только то, что касается нескольких модулей.
 
-| Module | Role | Port | Docs |
+| Модуль | Роль | Порт | Документация |
 |---|---|---|---|
-| `rfr-auth` | Spring Authorization Server (OAuth 2.1 / OIDC), Thymeleaf login and register pages | 9001 | [README](rfr-auth/README.md), [CLAUDE.md](rfr-auth/CLAUDE.md) |
-| `rfr-api` | Spring for GraphQL backend, OAuth 2.0 resource server | 8081 (`/graphql`, `/graphiql`) | [README](rfr-api/README.md), [CLAUDE.md](rfr-api/CLAUDE.md) |
-| `rfr-gql-client` | React 19 + Vite + Apollo + MUI SPA (npm project, not part of the Gradle build) | 3001 | [README](rfr-gql-client/README.md) |
-| `rfr-e2e` | JUnit 6 + Playwright Java + Allure 3 tests (UI tests with page objects and database fixtures) | — | [CLAUDE.md](rfr-e2e/CLAUDE.md) |
+| `rfr-auth` | Spring Authorization Server (OAuth 2.1 / OIDC), страницы входа и регистрации на Thymeleaf | 9001 | [README](rfr-auth/README.md), [CLAUDE.md](rfr-auth/CLAUDE.md) |
+| `rfr-api` | Бэкенд на Spring for GraphQL, OAuth 2.0 Resource Server | 8081 (`/graphql`, `/graphiql`) | [README](rfr-api/README.md), [CLAUDE.md](rfr-api/CLAUDE.md) |
+| `rfr-gql-client` | SPA на React 19 + Vite + Apollo + MUI (npm-проект, не входит в сборку Gradle) | 3001 | [README](rfr-gql-client/README.md) |
+| `rfr-e2e` | Тесты на JUnit 6 + Playwright Java + Allure 3 (UI-тесты с Page Object и фикстурами в БД) | — | [CLAUDE.md](rfr-e2e/CLAUDE.md) |
 
-Stack: Java 25 toolchain, Gradle 9.7.1 wrapper, Spring Boot 4.1.1 (Jackson 3, package `tools.jackson`), MySQL 8.4, Lombok.
+Стек: toolchain Java 25, Gradle 9.7.1 (wrapper), Spring Boot 4.1.1 (Jackson 3, пакет `tools.jackson`), MySQL 8.4, Lombok.
 
-## Commands
+## Команды
 
-Local environment (`rfr-api` has no JWT decoder of its own, so Spring Boot fetches the JWKS from `rfr-auth` on the first request rather than at startup):
+Локальное окружение (у `rfr-api` нет собственного JWT-декодера, поэтому Spring Boot загружает JWKS из `rfr-auth` при первом запросе, а не при старте):
 
 ```bash
-docker compose up -d --wait         # MySQL 8.4 in Docker on 3306, root/secret; waits for the healthcheck
-./gradlew runAll                    # rfr-auth (9001) and rfr-api (8081) together; needs org.gradle.parallel=true from gradle.properties
-./gradlew :rfr-auth:bootRun         # or one backend at a time: 9001
+docker compose up -d --wait         # MySQL 8.4 в Docker на 3306, root/secret; ждёт healthcheck
+./gradlew runAll                    # rfr-auth (9001) и rfr-api (8081) вместе; нужен org.gradle.parallel=true из gradle.properties
+./gradlew :rfr-auth:bootRun         # или бэкенды по одному: 9001
 ./gradlew :rfr-api:bootRun          # 8081
 cd rfr-gql-client && npm i && npm run dev   # 3001
-bash ports.sh                       # kill -9 whatever listens on 9001, 8081, 3001
+bash ports.sh                       # kill -9 всего, что слушает 9001, 8081, 3001
 ```
 
-Build all Gradle modules: `./gradlew build`. Run all E2E tests against the running stack: `./gradlew e2e` (always reruns, no `--rerun-tasks` needed). Module-specific commands are in the module docs.
+Сборка всех модулей Gradle: `./gradlew build`. Все E2E-тесты против запущенного стенда: `./gradlew e2e` (всегда перезапускает тесты, `--rerun-tasks` не нужен). Команды отдельных модулей описаны в их документации.
 
-## Architecture
+## Архитектура
 
-### Authentication flow across services
+### Поток аутентификации между сервисами
 
-1. The SPA runs Authorization Code + PKCE against `rfr-auth` as the public client `client` (no secret; with `scope=openid` there is no consent screen). The redirect URI `http://localhost:3001/authorized` is fixed in `rfr-auth/src/main/resources/application.yaml`, so the front must stay on port 3001.
-2. `AccessTokenCustomizer` in `rfr-auth` adds `aud=rangiffler-api` and an `authorities` claim to the access token.
-3. The SPA keeps tokens in `localStorage` and sends only the access token to `rfr-api` as `Authorization: Bearer`. No refresh token is issued; on 401 the client clears the session.
-4. `rfr-api` (`RangifflerApiConfiguration`) validates the JWT against issuer `http://localhost:9001` and audience `rangiffler-api`, maps the `authorities` claim to authorities without a prefix, and enforces access with `@PreAuthorize("hasAuthority('read'|'write')")` on controllers (users get both from the `authority` table in `rfr-auth`). `POST /graphql` itself is `permitAll` at the HTTP layer.
-5. Logout revokes the access token via `/oauth2/revoke` (custom public-client revocation provider in `rfr-auth`) and then calls OIDC `/connect/logout`.
+1. SPA выполняет Authorization Code + PKCE в `rfr-auth` как публичный клиент `client` (без секрета; при `scope=openid` экрана согласия нет). Redirect URI `http://localhost:3001/authorized` зафиксирован в `rfr-auth/src/main/resources/application.yaml`, поэтому фронтенд должен работать на порту 3001.
+2. `AccessTokenCustomizer` в `rfr-auth` добавляет в access token `aud=rangiffler-api` и claim `authorities`.
+3. SPA хранит токены в `localStorage` и передаёт в `rfr-api` только access token в заголовке `Authorization: Bearer`. Refresh token не выдаётся; при 401 клиент очищает сессию.
+4. `rfr-api` (`RangifflerApiConfiguration`) проверяет JWT по issuer `http://localhost:9001` и audience `rangiffler-api`, превращает claim `authorities` в полномочия без префикса и проверяет доступ через `@PreAuthorize("hasAuthority('read'|'write')")` на контроллерах (пользователи получают оба полномочия из таблицы `authority` в `rfr-auth`). Сам `POST /graphql` на HTTP-уровне открыт (`permitAll`).
+5. Logout отзывает access token через `/oauth2/revoke` (собственный провайдер отзыва для публичного клиента в `rfr-auth`), затем вызывает OIDC `/connect/logout`.
 
-There is no user sync between services: `rfr-api` creates its own user profile on the first `Query.user` for the JWT subject.
+Синхронизации пользователей между сервисами нет: `rfr-api` создаёт собственный профиль при первом `Query.user` для subject из JWT.
 
-### Data
+### Данные
 
-Each service owns its own MySQL schema (`rangiffler-auth`, `rangiffler-api`), created on connect (`createDatabaseIfNotExist=true`) and migrated by Flyway from `db/migration/<schema>`. Hibernate `ddl-auto` is `none`: schema changes go through a new Flyway migration.
+Каждый сервис владеет своей схемой MySQL (`rangiffler-auth`, `rangiffler-api`). Схема создаётся при подключении (`createDatabaseIfNotExist=true`) и мигрируется Flyway из `db/migration/<schema>`. Hibernate `ddl-auto` равен `none`: схема меняется только новой миграцией Flyway.
