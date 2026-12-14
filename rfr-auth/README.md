@@ -188,9 +188,8 @@ OAuth-авторизации, consent и ключи в БД не хранятс�
 Требования: JDK 25 (Gradle toolchain), Docker для MySQL.
 
 ```bash
-# из корня проекта: MySQL в Docker
-# внимание: localenv.sh останавливает и удаляет ВСЕ docker-контейнеры на машине
-bash localenv.sh
+# из корня проекта: MySQL в Docker, ждём healthcheck
+docker compose up -d --wait
 
 cd rfr-auth
 ../gradlew bootRun

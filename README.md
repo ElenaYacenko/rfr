@@ -36,10 +36,10 @@ rfr/
 #### 1. Запусти зависимости (БД):
 
 ```bash
-bash localenv.sh
+docker compose up -d --wait
 ```
 
-Скрипт запустит MySQL в Docker контейнере.
+Docker Compose запустит MySQL 8.4 в контейнере `rfr-mysql` (порт 3306, `root`/`secret`) и дождётся, пока healthcheck подтвердит готовность базы.
 
 #### 2. Запусти rfr-auth:
 

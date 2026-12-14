@@ -24,7 +24,7 @@ Stack: Java 25 toolchain, Gradle 9.7.1 wrapper, Spring Boot 4.1.1 (Jackson 3, pa
 Local environment (order matters: `rfr-api` fetches the issuer's JWKS from `rfr-auth`):
 
 ```bash
-bash localenv.sh                    # MySQL 8.4 in Docker on 3306, root/secret. Warning: stops and removes ALL Docker containers
+docker compose up -d --wait         # MySQL 8.4 in Docker on 3306, root/secret; waits for the healthcheck
 ./gradlew :rfr-auth:bootRun         # 9001
 ./gradlew :rfr-api:bootRun          # 8081
 cd rfr-gql-client && npm i && npm run dev   # 3001

@@ -25,10 +25,10 @@
    Если что-то не сходится, сверьтесь с бандлом или записью занятия, иначе задачи могут не лечь на ваш код.
 
 3. Проверьте окружение: JDK 25, Node.js 22+, Docker.
-4. Поднимите стенд. **Не запускайте `localenv.sh`**: он останавливает и удаляет все Docker-контейнеры на машине.
+4. Поднимите стенд. MySQL запускается через `docker-compose.yml` в корне репозитория.
 
    ```bash
-   docker run --name rfr-mysql -p 3306:3306 -e MYSQL_ROOT_PASSWORD=secret -d mysql:8.4.7
+   docker compose up -d --wait                    # MySQL, ждём healthcheck
    (cd rfr-auth && ../gradlew bootRun)            # http://localhost:9001, запускать первым
    (cd rfr-api && ../gradlew bootRun)             # http://localhost:8081/graphiql
    (cd rfr-gql-client && npm ci && npm run dev)   # http://localhost:3001

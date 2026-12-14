@@ -223,9 +223,8 @@ UUID пользователя в `rangiffler-api` и `rangiffler-auth` неза�
 Требования: JDK 25 (Gradle toolchain), Docker для MySQL, запущенный `rfr-auth` (нужен для JWKS).
 
 ```bash
-# из корня проекта: MySQL в Docker
-# внимание: localenv.sh останавливает и удаляет ВСЕ docker-контейнеры на машине
-bash localenv.sh
+# из корня проекта: MySQL в Docker, ждём healthcheck
+docker compose up -d --wait
 
 cd rfr-api
 ../gradlew bootRun
