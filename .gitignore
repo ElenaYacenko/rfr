@@ -33,9 +33,15 @@ dist/
 Thumbs.db
 
 # Local agent notes
-AGENTS.md
 docs/*
 !docs/lessons/
+!docs/homework/
 
 # Playwright MCP snapshots and logs
 .playwright-mcp/
+
+# Homework artifacts
+!docs/homework/01-agent-setup.md
+
+# AI for OpenIDE local state
+.aiforopenide/
