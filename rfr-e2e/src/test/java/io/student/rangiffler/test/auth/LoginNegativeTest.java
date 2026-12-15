@@ -16,13 +16,16 @@ import static io.student.rangiffler.utils.RandomDataUtils.randomUsername;
 @UsePlaywright(PlaywrightConfig.class)
 final class LoginNegativeTest {
 
+  private static final String WRONG_PASSWORD = "wrong-password";
+  private static final String BAD_CREDENTIALS_MESSAGE = "Bad credentials";
+
   @Test
   void signInWithWrongPassword(@User TestUser user, Page page) {
     new LandingPage(page)
         .open()
         .login()
-        .signInExpectingError(user.username(), "wrong-password")
-        .checkThatSignInFailedWith("Bad credentials");
+        .signInExpectingError(user.username(), WRONG_PASSWORD)
+        .checkThatSignInFailedWith(BAD_CREDENTIALS_MESSAGE);
   }
 
   @Test
@@ -31,6 +34,6 @@ final class LoginNegativeTest {
         .open()
         .login()
         .signInExpectingError(randomUsername(), randomPassword())
-        .checkThatSignInFailedWith("Bad credentials");
+        .checkThatSignInFailedWith(BAD_CREDENTIALS_MESSAGE);
   }
 }

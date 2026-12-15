@@ -16,59 +16,67 @@ import java.nio.file.Paths;
 @UsePlaywright
 final class ProfileTest {
 
+  private static final String FIRST_NAME = "Jean";
+  private static final String SURNAME = "Dupont";
+  private static final String COUNTRY = "France";
+  private static final String OTHER_FIRST_NAME = "Ivan";
+  private static final String OTHER_SURNAME = "Petrov";
+  private static final String OTHER_COUNTRY = "Italy";
+  private static final String AVATAR_RESOURCE = "/images/avatar.png";
+
   @Test
   void savesFirstName(@User TestUser user, Page page) {
     openProfile(page, user)
-        .setFirstName("Jean")
+        .setFirstName(FIRST_NAME)
         .save()
         .checkThatProfileUpdated()
         .reload()
-        .checkThatFirstNameIs("Jean");
+        .checkThatFirstNameIs(FIRST_NAME);
   }
 
   @Test
   void savesSurname(@User TestUser user, Page page) {
     openProfile(page, user)
-        .setSurname("Dupont")
+        .setSurname(SURNAME)
         .save()
         .checkThatProfileUpdated()
         .reload()
-        .checkThatSurnameIs("Dupont");
+        .checkThatSurnameIs(SURNAME);
   }
 
   @Test
   void changesLocation(@User TestUser user, Page page) {
     openProfile(page, user)
-        .setLocation("France")
+        .setLocation(COUNTRY)
         .save()
         .checkThatProfileUpdated()
         .reload()
-        .checkThatLocationIs("France")
-        .setLocation("Italy")
+        .checkThatLocationIs(COUNTRY)
+        .setLocation(OTHER_COUNTRY)
         .save()
         .checkThatProfileUpdated()
         .reload()
-        .checkThatLocationIs("Italy");
+        .checkThatLocationIs(OTHER_COUNTRY);
   }
 
   @Test
   void resetRestoresSavedValues(@User TestUser user, Page page) {
     openProfile(page, user)
-        .fillProfileForm("Jean", "Dupont", "France")
+        .fillProfileForm(FIRST_NAME, SURNAME, COUNTRY)
         .save()
         .checkThatProfileUpdated()
-        .setFirstName("Ivan")
-        .setSurname("Petrov")
-        .setLocation("Italy")
+        .setFirstName(OTHER_FIRST_NAME)
+        .setSurname(OTHER_SURNAME)
+        .setLocation(OTHER_COUNTRY)
         .reset()
-        .checkThatFirstNameIs("Jean")
-        .checkThatSurnameIs("Dupont")
-        .checkThatLocationIs("France");
+        .checkThatFirstNameIs(FIRST_NAME)
+        .checkThatSurnameIs(SURNAME)
+        .checkThatLocationIs(COUNTRY);
   }
 
   @Test
   void uploadsAvatar(@User TestUser user, Page page) throws Exception {
-    Path avatar = Paths.get(getClass().getResource("/images/avatar.png").toURI());
+    Path avatar = Paths.get(getClass().getResource(AVATAR_RESOURCE).toURI());
 
     openProfile(page, user)
         .uploadAvatar(avatar)
