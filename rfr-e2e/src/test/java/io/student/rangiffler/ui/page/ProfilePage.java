@@ -46,6 +46,12 @@ public final class ProfilePage {
     return this;
   }
 
+  @Step("Перезагрузить страницу профиля")
+  public ProfilePage reload() {
+    page.reload();
+    return this;
+  }
+
   @Step("Ввести имя {firstName}")
   public ProfilePage setFirstName(String firstName) {
     firstNameInput.fill(firstName);
@@ -95,6 +101,24 @@ public final class ProfilePage {
   @Step("Проверить, что в профиле указано имя пользователя {username}")
   public ProfilePage checkThatUsernameIs(String username) {
     assertThat(usernameInput).hasValue(username);
+    return this;
+  }
+
+  @Step("Проверить, что в профиле указано имя {firstName}")
+  public ProfilePage checkThatFirstNameIs(String firstName) {
+    assertThat(firstNameInput).hasValue(firstName);
+    return this;
+  }
+
+  @Step("Проверить, что в профиле указана фамилия {surname}")
+  public ProfilePage checkThatSurnameIs(String surname) {
+    assertThat(surnameInput).hasValue(surname);
+    return this;
+  }
+
+  @Step("Проверить, что в профиле выбрана страна {country}")
+  public ProfilePage checkThatLocationIs(String country) {
+    assertThat(locationCombobox).containsText(country);
     return this;
   }
 
