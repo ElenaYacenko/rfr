@@ -16,7 +16,7 @@
 
    **Вручную, без бандла.** Повторите за преподавателем все, что было написано на занятии, в ветке `hw/01-profile-tests` от `main` вашего форка. Перед началом задач ваш проект должен совпадать с состоянием на конец занятия:
 
-   - корневой `CLAUDE.md` с правилом проекта «без комментариев и Javadoc в коде» и skill `.claude/skills/rfr-page-object/SKILL.md`;
+   - корневой `CLAUDE.md` с правилом проекта «без комментариев и Javadoc в коде» и skill `../../../../.agents`;
    - `config/TestConfig` — статические методы, значение берется из `-Drfr.<ключ>`, затем из `RFR_<КЛЮЧ>`, затем из локального значения по умолчанию; Gradle передает все `-Drfr.*` в тестовую JVM; `utils/RandomDataUtils` генерирует имя `lynx.…` и пароль;
    - Page Objects по skill: `ui/page/LandingPage`, `LoginPage` (без `URL` и `open()`: вход только с кнопки «Login»), `RegisterPage`, `MainPage`, `ProfilePage` и компонент `ui/component/Header`;
    - `@User TestUser` в параметре теста: `jupiter/extension/UserExtension` в `beforeEach` создает `data/UserFixture` и кладет его в Store, Store сам вызывает `close()` после теста; `UserFixture` создает пользователя в `rangiffler-auth` (пароль `{bcrypt}`, права `read` и `write`) и в `rangiffler-api` и удаляет его из обеих баз, даже если одна из них упала; `data/db/Databases` (пулы HikariCP) и `data/db/Jdbc`, SQL — в `src/test/resources/sql/auth` и `sql/api`;
@@ -52,12 +52,12 @@
 
 Настройте **один** агент на выбор — Claude Code, Cursor, Codex или GigaCode — так, чтобы он видел skill `rfr-page-object` и Playwright MCP.
 
-Skill — это папка с файлом `SKILL.md`: YAML-заголовок с полями `name` и `description` и инструкции в Markdown. Агент читает `description` и сам решает, когда применить skill, или вы вызываете его явно. Поле `name` должно совпадать с именем папки. Исходник skill в проекте один — `.claude/skills/rfr-page-object/SKILL.md`; если агент ищет skills в другой папке, сделайте символическую ссылку, а не копию, чтобы правила не разъехались.
+Skill — это папка с файлом `SKILL.md`: YAML-заголовок с полями `name` и `description` и инструкции в Markdown. Агент читает `description` и сам решает, когда применить skill, или вы вызываете его явно. Поле `name` должно совпадать с именем папки. Исходник skill в проекте один — `../../../../.agents`; если агент ищет skills в другой папке, сделайте символическую ссылку, а не копию, чтобы правила не разъехались.
 
 ### Claude Code
 
 - Установка: `curl -fsSL https://claude.ai/install.sh | bash` (или `npm install -g @anthropic-ai/claude-code`), затем `claude` в корне проекта и вход в аккаунт.
-- Skills: проектные — `.claude/skills/<name>/SKILL.md`, личные — `~/.claude/skills/<name>/SKILL.md`. Наш skill уже на месте.
+- Skills: проектные — `../../../../.agents`, личные — `~/.claude/skills/<name>/SKILL.md`. Наш skill уже на месте.
 - Вызов: автоматически по `description` или явно — `/rfr-page-object`.
 - MCP: в корне проекта выполните `claude mcp add playwright -s project -- npx @playwright/mcp@0.0.83 --isolated`. Команда создаст `.mcp.json`; при следующем запуске подтвердите сервер `playwright`.
 - Документация: <https://code.claude.com/docs/en/skills>.
@@ -65,7 +65,7 @@ Skill — это папка с файлом `SKILL.md`: YAML-заголовок 
 ### Cursor
 
 - Установка: скачайте Cursor с <https://cursor.com/download> и откройте папку проекта.
-- Skills: `.cursor/skills/`, `.agents/skills/` в проекте и `~/.cursor/skills/`, `~/.agents/skills/` у пользователя. Для совместимости Cursor читает и `.claude/skills/`, так что наш skill подхватится без изменений.
+- Skills: `.cursor/skills/`, `.agents/skills/` в проекте и `~/.cursor/skills/`, `~/.agents/skills/` у пользователя. Для совместимости Cursor читает и `../../../../.agents`, так что наш skill подхватится без изменений.
 - Вызов: автоматически по `description` или в чате агента — `/` и имя skill.
 - MCP: `.cursor/mcp.json`
 
