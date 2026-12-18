@@ -14,7 +14,7 @@ Rangiffler — приложение для фотографий из путеш�
 |---|---|---|---|
 | `rfr-auth` | Spring Authorization Server (OAuth 2.1 / OIDC), страницы входа и регистрации на Thymeleaf | 9001 | [README](rfr-auth/README.md), [AGENTS.md](rfr-auth/AGENTS.md) |
 | `rfr-api` | Бэкенд на Spring for GraphQL, OAuth 2.0 Resource Server | 8081 (`/graphql`, `/graphiql`) | [README](rfr-api/README.md), [AGENTS.md](rfr-api/AGENTS.md) |
-| `rfr-gql-client` | SPA на React 19 + Vite + Apollo + MUI (npm-проект, не входит в сборку Gradle) | 3001 | [README](rfr-gql-client/README.md) |
+| `rfr-gql-client` | SPA на React 19 + Vite + Apollo + MUI (npm-проект, не входит в сборку Gradle) | 3001 | [README](rfr-gql-client/README.md), [AGENTS.md](rfr-gql-client/AGENTS.md) |
 | `rfr-e2e` | Тесты на JUnit 6 + Playwright Java + Allure 3 (UI-тесты с Page Object и фикстурами в БД) | — | [AGENTS.md](rfr-e2e/AGENTS.md) |
 
 Стек: toolchain Java 25, Gradle 9.7.1 (wrapper), Spring Boot 4.1.1 (Jackson 3, пакет `tools.jackson`), MySQL 8.4, Lombok.
