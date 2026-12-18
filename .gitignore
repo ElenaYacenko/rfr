@@ -39,3 +39,7 @@ docs/lessons/bundle/
 
 # Playwright MCP snapshots and logs
 .playwright-mcp/
+
+# Local AI IDE state and lesson bundles
+.aiforopenide/
+*.bundle
