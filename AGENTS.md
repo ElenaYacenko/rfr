@@ -34,6 +34,13 @@ bash ports.sh                       # kill -9 всего, что слушает 
 
 Сборка всех модулей Gradle: `./gradlew build`. Все E2E-тесты против запущенного стенда: `./gradlew e2e` (всегда перезапускает тесты, `--rerun-tasks` не нужен). Команды отдельных модулей описаны в их документации.
 
+## Автокомпиляция после правок Java
+
+После правки `.java`-файла модуль компилируется автоматически (`./gradlew :<module>:testClasses -q`, таймаут 300 с); ошибка компилятора попадает в результат правки.
+
+- OpenCode: плагин `.opencode/plugins/compile-java/index.ts` (хук `execute.after` для `edit`/`write`/`multi_edit`).
+- Claude Code: `.agents/hooks/compile-java.sh` (PostToolUse-хук из `.agents/settings.json`).
+
 ## Архитектура
 
 ### Поток аутентификации между сервисами
