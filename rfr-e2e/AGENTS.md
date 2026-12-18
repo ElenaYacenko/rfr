@@ -20,3 +20,4 @@ E2E-тесты Rangiffler на JUnit 6, Playwright Java и Allure 3. Общие 
 - Тесты находятся в `src/test/java/io/student/rangiffler/test`.
 - AspectJ weaver подключается как `-javaagent` для шагов Allure (`build.gradle`).
 - Параллельный запуск JUnit настраивается в `src/test/resources/junit-platform.properties`: сейчас выключен, при включении — фиксированный параллелизм 3.
+- CI на PR запускает для модуля только `:rfr-e2e:testClasses` — без стенда тесты не запускаются.
