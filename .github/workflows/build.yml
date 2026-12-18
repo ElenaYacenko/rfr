@@ -91,4 +91,5 @@ jobs:
           cache: npm
           cache-dependency-path: rfr-gql-client/package-lock.json
       - run: npm ci
+      - run: npm run lint
       - run: npm run build
