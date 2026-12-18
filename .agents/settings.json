@@ -7,9 +7,14 @@
       "Bash(rtk proxy rm *)",
       "Bash(git push)",
       "Bash(git push *)",
+      "Bash(git -C * push *)",
       "Bash(rtk git push)",
       "Bash(rtk git push *)",
-      "Bash(rtk proxy git push *)"
+      "Bash(rtk proxy git push *)",
+      "Bash(rtk proxy git -C * push *)",
+      "Bash(find * -delete)",
+      "Bash(find * -delete *)",
+      "Bash(rtk proxy find * -delete*)"
     ],
     "allow": [
       "Bash(docker compose up -d --wait)",
