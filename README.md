@@ -23,6 +23,7 @@ rfr/
 - rfr-auth: 9001
 - rfr-api: 8081
 - rfr-gql-client: 3001
+- CI: GitHub Actions собирает только модули, которых коснулась правка
 
 **Технологии:**
 - Сборка: Java 25, Gradle 9.7.1
